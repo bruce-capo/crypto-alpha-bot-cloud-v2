@@ -1,0 +1,41 @@
+
+first_run: true
+scanner:
+  out_watchlist: "out/watchlist.csv"
+  timeframe: "5m"
+  limit: 300
+  exchanges: ["coinbase", "kraken"]
+  use_external_signals: true
+  external_sources: { news: true, reddit: true }
+  max_rows: 100
+scoring:
+  weights: { mom1h: 0.25, mom4h: 0.25, mom24h: 0.10, liq: 0.20, trend: 0.10, risk_mr: -0.10, vol: -0.05, ext: 0.15 }
+live:
+  top_n: 3
+  poll_seconds: 20
+  dry_run: true
+  max_concurrent_positions: 2
+  daily_risk_cap_pct: 0.02
+  loss_cooldown_minutes: 20
+  min_order_notional: 20
+  min_order_book_depth_usd: 50000
+  max_spread_bps: 8
+strategy:
+  entry_model: "ema_rvol_vwap"
+  rvol_window: 48
+  rvol_min: 1.5
+  ema_fast: 9
+  ema_slow: 21
+  atr_window: 48
+  atr_mult_sl: 1.2
+  atr_mult_tp: 1.5
+  trail_atr_mult: 1.0
+  max_bars_in_trade: 60
+alerts:
+  enabled: false
+  discord_webhook: ""
+  telegram_bot_token: ""
+  telegram_chat_id: ""
+accounts:
+  coinbase: { id: "coinbase", apiKey: "", secret: "" }
+  kraken:   { id: "kraken",   apiKey: "", secret: "" }
